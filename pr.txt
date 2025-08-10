@@ -1,0 +1,12 @@
+# 링크단축 서비스 로그 파일
+# 생성일: 2025-08-10T05:36:38.571Z
+
+[2025-08-10T05:54:54.785Z] {"action":"URL_CREATED","shortCode":"b307ac","originalUrl":"https://jeognwonlab.com","creatorIP":"::1","timestamp":"2025-08-10T05:54:54.785Z"}
+[2025-08-10T05:55:00.239Z] {"action":"URL_VISITED","shortCode":"b307ac","visitorIP":"::1","timestamp":"2025-08-10T05:55:00.239Z","totalVisits":1}
+[2025-08-10T06:09:37.155Z] {"action":"URL_CREATED","shortCode":"c8841d","originalUrl":"https://jeognwonlab.com","creatorIP":"::1","timestamp":"2025-08-10T06:09:37.155Z"}
+[2025-08-10T06:11:16.782Z] {"action":"URL_CREATED","shortCode":"2894c2","originalUrl":"https://jeongwonlab.com","creatorIP":"::1","timestamp":"2025-08-10T06:11:16.782Z"}
+[2025-08-10T06:11:31.544Z] {"action":"URL_VISITED","shortCode":"2894c2","visitorIP":"::1","timestamp":"2025-08-10T06:11:31.544Z","totalVisits":1}
+[2025-08-10T06:40:01.433Z] {"action":"URL_CREATED","shortCode":"f5972d","originalUrl":"https://naver.com","creatorIP":"::1","timestamp":"2025-08-10T06:40:01.433Z"}
+[2025-08-10T06:59:33.183Z] {"action":"URL_CREATED","shortCode":"d7d9f8","originalUrl":"https://jeognwonlab.com","creatorIP":"::1","timestamp":"2025-08-10T06:59:33.182Z"}
+[2025-08-10T06:59:37.511Z] {"action":"URL_VISITED","shortCode":"d7d9f8","visitorIP":"::1","timestamp":"2025-08-10T06:59:37.511Z","totalVisits":1}
+[2025-08-10T07:03:54.881Z] {"action":"SERVER_SHUTDOWN","timestamp":"2025-08-10T07:03:54.881Z"}

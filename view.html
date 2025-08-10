@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>링크 통계 - 링크단축</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="/">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5710/5710195.png" alt="링크단축" class="logo-icon">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-content">
+            <div class="page-header">
+                <h1>📊 링크 통계</h1>
+                <p>단축 URL의 상세 통계 정보입니다.</p>
+            </div>
+
+            <div class="stats-view-container">
+                <div class="stats-grid">
+                    <div class="stat-card highlight">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{VISIT_COUNT}}</span>
+                            <span class="stat-label">총 방문수</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{TRAFFIC_LEVEL}}</span>
+                            <span class="stat-label">트래픽 수준</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{URL_SIZE}}</span>
+                            <span class="stat-label">URL 길이</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card full-width">
+                        <div class="stat-icon">🔗</div>
+                        <div class="stat-info">
+                            <span class="stat-value url-text">{{ORIGINAL_URL}}</span>
+                            <span class="stat-label">원본 URL</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card full-width">
+                        <div class="stat-icon">✂️</div>
+                        <div class="stat-info">
+                            <span class="stat-value url-text">{{SHORTENED_URL}}</span>
+                            <span class="stat-label">단축 URL</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{CREATION_DATE}}</span>
+                            <span class="stat-label">생성일시</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{CREATOR_IP}}</span>
+                            <span class="stat-label">생성자 IP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <div class="action-buttons">
+                        <button onclick="copyShortUrl()" class="copy-btn">
+                            <span>📋</span> 단축 URL 복사
+                        </button>
+                        <button onclick="visitOriginal()" class="visit-btn">
+                            <span>🔗</span> 원본 사이트 방문
+                        </button>
+                        <a href="/" class="new-url-btn">
+                            <span>➕</span> 새 URL 단축
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-card">
+                        <h3>💡 통계 정보 안내</h3>
+                        <ul>
+                            <li>방문수는 실시간으로 업데이트됩니다</li>
+                            <li>생성자 IP는 개인정보 보호를 위해 마스킹 처리됩니다</li>
+                            <li>통계는 링크 생성 시점부터 집계됩니다</li>
+                            <li>이 페이지의 URL을 공유하여 통계를 다른 사람과 공유할 수 있습니다</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     Footer 
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="copyright">
+                    <p>&copy; 2025 Jeongwon All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/terms.html">이용약관</a>
+                    <a href="/privacy.html">개인정보 처리방침</a>
+                    <a href="/notice.html">사이트 공지사항</a>
+                    <a href="/report.html">신고센터</a>
+                </div>
+            </div>
+            <div class="footer-info">
+                <p>안전하고 신뢰할 수 있는 URL 단축 서비스</p>
+                <p>문의사항이 있으시면 신고센터를 통해 연락해주세요.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        function copyShortUrl() {
+            const shortUrl = '{{SHORTENED_URL}}';
+            navigator.clipboard.writeText(shortUrl).then(() => {
+                showToast('단축 URL이 클립보드에 복사되었습니다!', 'success');
+            }).catch(() => {
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = shortUrl;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('단축 URL이 클립보드에 복사되었습니다!', 'success');
+            });
+        }
+
+        function visitOriginal() {
+            const originalUrl = '{{ORIGINAL_URL}}';
+            window.open(originalUrl, '_blank');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // 페이지 로드 시 애니메이션
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.stat-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in-up');
+            });
+        });
+    </script>
+</body>
+</html>
